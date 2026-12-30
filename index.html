@@ -161,7 +161,7 @@ h1{font:400 clamp(52px,6vw,76px)/1 Coke,serif;color:var(--red);margin:0 0 16px}
   main{grid-template-columns:minmax(0,1fr);justify-items:center;gap:26px;padding:28px 12px 48px}
   .about{text-align:center}.about .swap{margin-bottom:16px}.about p,.about small{margin-inline:auto}
   h1{font-size:52px;margin-bottom:10px}.about p{margin-bottom:12px}#blurb{min-height:0}
-  .stage{align-items:start}html:not(.embed) .cta.gone{display:none}
+  html:not(.embed) .stage{align-items:start}html:not(.embed) .cta.gone{display:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ln{opacity:1;transform:none}}
 </style>
@@ -331,7 +331,7 @@ function fit(){
   // On narrow screens the page scrolls, so the phone can use the full width.
   const k=Math.max(.3,Math.min(1,!embed&&w<=820?byW:Math.min(byW,byH)));
   $('fit').style.setProperty('--k',k);
-  $('wfit').style.setProperty('--kw',Math.min(k,(w-(embed?20:24))/600));
+  $('wfit').style.setProperty('--kw',Math.min(k*.75,(w-(embed?20:24))/600));
 }
 addEventListener('resize',fit);fit();
 const tick=()=>$('clock').textContent=$('wclock').textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(/ ?[AP]M/,'');
